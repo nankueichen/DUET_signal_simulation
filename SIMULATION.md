@@ -99,9 +99,9 @@ Within an echo, the comparison in manuscript Figure 2B uses CSF as the reference
 
 For example, on FISP the modeled GM signal is 100 × 0.837 × 8.302 / 17.777 ≈ 39.1% of CSF. The lower panel uses this normalization.
 
-[![Structural DUET predictions. Panel A compares both echoes as percentages of each pool’s M₀. Panel B compares gray and white matter with CSF in the same echo.](https://raw.githubusercontent.com/nankueichen/DUET_signal_simulation/911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Structural_predictions.png)](https://raw.githubusercontent.com/nankueichen/DUET_signal_simulation/911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Structural_predictions.png)
+[![Structural DUET predictions. Panel A compares both echoes as percentages of each pool’s M₀. Panel B compares gray and white matter with CSF in the same echo.](https://cdn.jsdelivr.net/gh/nankueichen/DUET_signal_simulation@911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Structural_predictions.png)](https://cdn.jsdelivr.net/gh/nankueichen/DUET_signal_simulation@911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Structural_predictions.png)
 
-[Open the structural predictions at full resolution](https://raw.githubusercontent.com/nankueichen/DUET_signal_simulation/911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Structural_predictions.png)
+[Open the structural predictions at full resolution](https://cdn.jsdelivr.net/gh/nankueichen/DUET_signal_simulation@911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Structural_predictions.png) · [Direct GitHub link](https://raw.githubusercontent.com/nankueichen/DUET_signal_simulation/911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Structural_predictions.png)
 
 ## Dynamic DUET
 
@@ -141,9 +141,9 @@ Ratios use unrounded magnitudes. For CSF, 10.61% is the PSIF signal relative to 
 
 In Figure S1B, T₂ varies from 40 to 250 ms in 2 ms steps while T₁ stays at 1,750 ms and D at 0.0013 mm²/s. At T₂ values of 50, 100, 160 and 250 ms, the predicted PSIF magnitudes are 0.00853%, 0.347%, 1.42% and 3.42% of M₀. The fixed T₁ explains the slight difference from the two blood rows in Table S2.
 
-[![Figure S1. Dynamic FISP and PSIF magnitudes on a logarithmic scale and simulated PSIF as a function of blood T₂.](https://raw.githubusercontent.com/nankueichen/DUET_signal_simulation/911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Figure_S1_dynamic.png)](https://raw.githubusercontent.com/nankueichen/DUET_signal_simulation/911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Figure_S1_dynamic.png)
+[![Figure S1. Dynamic FISP and PSIF magnitudes on a logarithmic scale and simulated PSIF as a function of blood T₂.](https://cdn.jsdelivr.net/gh/nankueichen/DUET_signal_simulation@911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Figure_S1_dynamic.png)](https://cdn.jsdelivr.net/gh/nankueichen/DUET_signal_simulation@911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Figure_S1_dynamic.png)
 
-[Open Figure S1 at full resolution](https://raw.githubusercontent.com/nankueichen/DUET_signal_simulation/911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Figure_S1_dynamic.png)
+[Open Figure S1 at full resolution](https://cdn.jsdelivr.net/gh/nankueichen/DUET_signal_simulation@911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Figure_S1_dynamic.png) · [Direct GitHub link](https://raw.githubusercontent.com/nankueichen/DUET_signal_simulation/911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Figure_S1_dynamic.png)
 
 ### Try a different T2
 

@@ -51,9 +51,9 @@ Each repetition acquires a **FISP (SSFP-FID)** echo before an unbalanced gradien
 
 **Figure 1D** shows one 200 ms repetition. The [dynamic simulation](duet_inputs.m#L27-L38) uses a **3.77 mT/m** through-plane gradient centered 100 ms after each RF pulse. The two same-polarity lobes in panel C give a nominal **b = 20 s/mm²** for the shortest refocused PSIF pathway. [Other pathways experience different diffusion weightings.](SIMULATION.md#dynamic-duet)
 
-[![Figure 1. Structural and dynamic DUET. Panel C shows the BOLD-sensitive FISP and diffusion-sensitive PSIF echoes and the two through-plane gradient lobes across consecutive repetitions.](https://raw.githubusercontent.com/nankueichen/DUET_signal_simulation/911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Figure_1.png)](https://raw.githubusercontent.com/nankueichen/DUET_signal_simulation/911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Figure_1.png)
+[![Figure 1. Structural and dynamic DUET. Panel C shows the BOLD-sensitive FISP and diffusion-sensitive PSIF echoes and the two through-plane gradient lobes across consecutive repetitions.](https://cdn.jsdelivr.net/gh/nankueichen/DUET_signal_simulation@911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Figure_1.png)](https://cdn.jsdelivr.net/gh/nankueichen/DUET_signal_simulation@911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Figure_1.png)
 
-[Open Figure 1 at full resolution](https://raw.githubusercontent.com/nankueichen/DUET_signal_simulation/911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Figure_1.png)
+[Open Figure 1 at full resolution](https://cdn.jsdelivr.net/gh/nankueichen/DUET_signal_simulation@911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Figure_1.png) · [Direct GitHub link](https://raw.githubusercontent.com/nankueichen/DUET_signal_simulation/911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Figure_1.png)
 
 ## Explore the code
 
