@@ -1,0 +1,64 @@
+# DUET signal simulation
+
+**How much cerebrospinal fluid signal survives into the second echo?** This MATLAB package follows magnetization across repeated excitations to predict both echoes of structural and dynamic DUET MRI. It reproduces the simulations in Sections 1 and 2 of the Supporting Information.
+
+> **Steady-State Dual-Contrast Echo-Planar Technique for Imaging Cerebrospinal Fluid Spaces and Signal Dynamics**  
+> Nan-kuei Chen and Qiuting Wen · Manuscript in preparation
+
+[Run the simulations](#run-the-simulations) · [Sequence diagram](#one-excitation-two-echoes) · [Structural model](SIMULATION.md#structural-duet) · [Dynamic model](SIMULATION.md#dynamic-duet) · [Numerical checks](SIMULATION.md#numerical-checks)
+
+## Run the simulations
+
+Download the repository with **Code → Download ZIP**, extract it, and open the folder containing [run_duet.m](run_duet.m) in MATLAB. Run these two commands in order.
+
+```matlab
+[structural, dynamic, sweep] = run_duet;
+checks = verify_duet;
+```
+
+Tested in MATLAB R2025b using base MATLAB. All inputs are included. No MRI data, Pulseq installation or scanner files are required.
+
+- `run_duet` returns three tables and writes CSV tables and PDF and PNG plots to `results/`. Running it again replaces those outputs.
+- `verify_duet` checks the default results against [reference simulations](reference/), tests convergence and compares the diffusion-free structural calculation with an independent Bloch solution. A successful run prints `All checks passed.`
+
+## What the model predicts
+
+The table gives **100 × PSIF/FISP** for each tissue. For example, the structural CSF signal goes from 17.78% to 16.85% of its own equilibrium magnetization (M₀), so the second echo retains 94.8% of the first.
+
+| Predicted signal retained | Structural DUET | Dynamic DUET, b = 20 s/mm² |
+|:--|--:|--:|
+| Cerebrospinal fluid (CSF) | 94.8% | 59.2% |
+| Gray matter | 51.0% | 0.86% |
+| White matter | 44.9% | 0.39% |
+
+The longer interval before refocusing in dynamic DUET substantially attenuates signals from tissues with short T₂. The two protocols also differ in diffusion weighting. These are stationary-pool simulations. They do not predict the amplitude or timing of physiological fluctuations.
+
+[See all five pools, including blood, and the equations behind each result →](SIMULATION.md)
+
+## One excitation, two echoes
+
+Each repetition acquires a **FISP (SSFP-FID)** echo before an unbalanced gradient and a **PSIF (SSFP-echo)** signal after it. PSIF includes magnetization excited in preceding repetitions. This is why the refocused pathway can be much older than the time since the latest RF pulse.
+
+| Sequence feature | Structural DUET | Dynamic DUET |
+|:--|:--|:--|
+| Acquisition | 3D segmented EPI | Single-slice, single-shot EPI |
+| Flip angle and TR | 40°, 32 ms | 40°, 200 ms |
+| FISP and PSIF after the current RF pulse | 8.5 and 23.5 ms | 30 and 170 ms |
+| Shortest refocused pathway | 55.5 ms | 370 ms |
+| Modeled gradient | Triangular partition lobe | Through-plane lobe, nominal b = 20 s/mm² |
+
+**Reading Figure 1.** The original sequence diagram illustrates a 6 mT/m lobe in panel D (nominal b ≈ 50 s/mm²). The [dynamic simulation](duet_inputs.m#L27-L38) uses the same timing with **3.77 mT/m** for **b = 20 s/mm²**. The gradient amplitude in the code determines the simulated diffusion weighting.
+
+[![Figure 1. Structural and dynamic DUET timing diagrams showing the FISP and PSIF readouts and the intervening gradient.](figures/Figure_1.png)](figures/Figure_1.png)
+
+## Explore the code
+
+| Question | Start here |
+|:--|:--|
+| Where are relaxation times, diffusivities and sequence timings set? | [duet_inputs.m](duet_inputs.m#L5-L38) |
+| How does each pathway evolve and contribute to the echoes? | [duet_epg.m](duet_epg.m#L15-L68) |
+| How are the tables normalized and the blood T₂ sweep computed? | [run_duet.m](run_duet.m#L15-L50) |
+| How do I reproduce the two simulation plots? | [duet_figures.m](duet_figures.m#L9-L55) |
+| How do I check numerical accuracy? | [verify_duet.m](verify_duet.m#L8-L60) |
+
+For a short experiment, [vary tissue T₂ while holding the sequence fixed](SIMULATION.md#try-a-different-t2). The [simulation guide](SIMULATION.md) includes the default values, code links, assumptions and references. The repository contains only simulation materials and a sequence schematic.
