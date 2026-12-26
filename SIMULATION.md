@@ -109,7 +109,7 @@ For example, on FISP the modeled GM signal is 100 × 0.837 × 8.302 / 17.777 ≈
 
 The dynamic acquisition uses a 40° pulse and two 32-line single-shot EPI trains. The FISP and PSIF echo centers are 30 and 170 ms after the current excitation. The shortest refocused pathway spans 200 + 170 = 370 ms. The extended interval and the through-plane gradient both influence the second echo.
 
-We replaced the trapezoid (9.9 ms plateau and two 0.1 ms ramps) with an equal-area, 10 ms rectangular lobe centered 100 ms after excitation. The model uses t = 0.095 s, τ = 0.010 s, m₂ = 1/3 and G = 0.00376968354 T/m. Figure 1D illustrates a higher amplitude. These calculations use the **b = 20 s/mm²** setting.
+We replaced the trapezoid (9.9 ms plateau and two 0.1 ms ramps) with an equal-area, 10 ms rectangular lobe centered 100 ms after excitation. The model uses t = 0.095 s, τ = 0.010 s, m₂ = 1/3 and G = 0.00376968354 T/m. Figure 1D shows this amplitude rounded to **3.77 mT/m**. The corresponding nominal **b = 20 s/mm²** applies to the shortest refocused PSIF pathway.
 
 Successive lobes have the same physical polarity. For the shortest refocused pathway, the intervening excitation reverses their relative phase contribution. With γ = 2π × 42.576 × 10⁶ rad/s/T, convert q to rad/mm and use the separation Δ = TR.
 
