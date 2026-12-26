@@ -8,7 +8,7 @@ This guide adapts Sections 1 and 2 of the Supporting Information for *Steady-Sta
 
 ### 1.1 Why two echoes differ
 
-In Figure 1A–B, two eight-line EPI trains sample the signal on opposite sides of an unbalanced partition gradient. FISP (SSFP-FID) samples transverse magnetization that is in phase before the gradient. PSIF (SSFP-echo) samples magnetization that the gradient brings back into phase. The shortest refocused pathway starts one excitation earlier, so it spans 32 + 23.5 = 55.5 ms. Additional pathways can spend time as longitudinal magnetization.
+In Figure 1A–B, two eight-line EPI trains sample the signal on opposite sides of an unbalanced partition gradient. FISP (SSFP-FID) samples transverse magnetization that is in phase before the gradient. PSIF (SSFP-Echo) samples magnetization that the gradient brings back into phase. The shortest refocused pathway starts one excitation earlier, so it spans 32 + 23.5 = 55.5 ms. Additional pathways can spend time as longitudinal magnetization.
 
 We used an extended phase graph (EPG) to follow those pathways across repetitions [1]. The question is whether relaxation and diffusion alone can explain why the second echo preserves more of the CSF signal than of the gray or white matter signal.
 
@@ -109,7 +109,7 @@ For example, on FISP the modeled GM signal is 100 × 0.837 × 8.302 / 17.777 ≈
 
 [Dynamic parameters](duet_inputs.m#L27-L38) · [Nominal b check](verify_duet.m#L8-L10) · [Figure 1C–E](README.md#one-excitation-two-echoes)
 
-Figure 1C follows the echoes across two repetitions. The **BOLD-sensitive FISP** echo is sampled 30 ms after the current RF pulse. Its T₂* weighting makes it sensitive to changes in blood oxygenation. The **diffusion-sensitive PSIF** echo is sampled at 170 ms. Its shortest refocused pathway starts at the preceding excitation and spans 200 + 170 = 370 ms. The simulation predicts steady-state signal magnitudes and does not model changes in blood oxygenation or pulsatile motion.
+Figure 1C follows the echoes across two repetitions. **FISP (SSFP-FID)** is sampled 30 ms after the current RF pulse. **PSIF (SSFP-Echo)** is sampled at 170 ms, 30 ms before the next pulse. Its shortest refocused pathway starts at the preceding excitation and spans 200 + 170 = 370 ms.
 
 Figure 1D shows a single repetition with a 40° pulse and two 32-line single-shot EPI trains. We replaced the trapezoid (9.9 ms plateau and two 0.1 ms ramps) with an equal-area, 10 ms rectangular lobe centered 100 ms after excitation. The model uses t = 0.095 s, τ = 0.010 s, m₂ = 1/3 and G = 0.00376968354 T/m. Panels C and D show this amplitude rounded to **3.77 mT/m**. The corresponding nominal **b = 20 s/mm²** applies to the shortest refocused PSIF pathway.
 
@@ -120,6 +120,14 @@ q=\gamma G\tau/1000,\qquad b=q^2(\Delta-\tau/3)\approx20\ \mathrm{s/mm^2}.
 ```
 
 This b value describes one pathway. Other pathways can include longitudinal storage and experience different diffusion weightings [8, 9]. The solver applies the order-dependent attenuation in Section 1.3 at every repetition. For this acquisition, it retains orders −40 through +40 for 1,000 repetitions and records the two magnitudes in the last repetition.
+
+#### Interpreting the two echoes
+
+The labels in Figure 1C identify the echo pathways. The symmetric 30 ms intervals give a static frequency offset equal time to accumulate phase in opposite directions. If the distribution of static offsets is independent of gradient-induced dephasing, the corresponding magnitude attenuation is common to the two echoes. This symmetry does not imply identical physiological responses.
+
+Balanced SSFP can detect blood oxygenation level–dependent (BOLD) responses ([Wu et al., 2007](https://pubmed.ncbi.nlm.nih.gov/17260379/), [Wu et al., 2013](https://pubmed.ncbi.nlm.nih.gov/24320535/), [Miller, 2012](https://pubmed.ncbi.nlm.nih.gov/22036996/)). In nonbalanced SSFP at 7 T, [Goa et al., 2014](https://doi.org/10.3389/fnins.2014.00049) observed visual activation in both echoes. A BOLD contribution to gray matter FISP is therefore plausible, and PSIF may also carry BOLD contrast. These studies used different acquisitions and do not establish the size of a BOLD response in this 3 T protocol.
+
+In CSF, long-lived transverse magnetization can carry phase across repetitions. Through-plane motion and time-varying B₀ can therefore modulate both echoes. Resting fluctuations alone cannot distinguish these contributions from BOLD. The MATLAB code here predicts steady-state magnitudes for **stationary spins** with relaxation and molecular diffusion. It does not simulate activation, bulk flow or time-varying off-resonance.
 
 ### 2.2 Dynamic predictions
 

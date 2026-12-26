@@ -37,7 +37,7 @@ The longer interval before refocusing in dynamic DUET substantially attenuates s
 
 ## One excitation, two echoes
 
-Each repetition acquires a **FISP (SSFP-FID)** echo before an unbalanced gradient and a **PSIF (SSFP-echo)** signal after it. PSIF includes magnetization excited in preceding repetitions. This is why the refocused pathway can be much older than the time since the latest RF pulse.
+Each repetition acquires a **FISP (SSFP-FID)** echo before an unbalanced gradient and a **PSIF (SSFP-Echo)** signal after it. PSIF includes magnetization excited in preceding repetitions. This is why the refocused pathway can be much older than the time since the latest RF pulse.
 
 | Sequence feature | Structural DUET | Dynamic DUET |
 |:--|:--|:--|
@@ -47,13 +47,15 @@ Each repetition acquires a **FISP (SSFP-FID)** echo before an unbalanced gradien
 | Shortest refocused pathway | 55.5 ms | 370 ms |
 | Modeled gradient | Triangular partition lobe | Through-plane lobe, nominal b = 20 s/mm² |
 
-**Figure 1C** shows why the two echoes have different sensitivities. The **BOLD-sensitive FISP** echo is acquired 30 ms after the current RF pulse. The **diffusion-sensitive PSIF** echo is acquired at 170 ms, but its shortest refocused pathway begins at the preceding RF pulse and spans 370 ms.
+**Figure 1C** identifies the echoes by their steady-state pathways. **FISP (SSFP-FID)** is sampled 30 ms after the current RF pulse. **PSIF (SSFP-Echo)** is sampled 30 ms before the next pulse, or 170 ms after the current pulse. Its shortest refocused pathway begins at the preceding excitation and spans 370 ms.
+
+Both echoes may carry blood oxygenation level–dependent (BOLD) contrast. Motion and changes in the magnetic field can also modulate both signals, especially in CSF. [What the echo labels mean](SIMULATION.md#interpreting-the-two-echoes) explains why the timing diagram cannot assign a unique mechanism to either echo.
 
 **Figure 1D** shows one 200 ms repetition. The [dynamic simulation](duet_inputs.m#L27-L38) uses a **3.77 mT/m** through-plane gradient centered 100 ms after each RF pulse. The two same-polarity lobes in panel C give a nominal **b = 20 s/mm²** for the shortest refocused PSIF pathway. [Other pathways experience different diffusion weightings.](SIMULATION.md#dynamic-duet)
 
-[![Figure 1. Structural and dynamic DUET. Panel C shows the BOLD-sensitive FISP and diffusion-sensitive PSIF echoes and the two through-plane gradient lobes across consecutive repetitions.](https://cdn.jsdelivr.net/gh/nankueichen/DUET_signal_simulation@911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Figure_1.png)](https://cdn.jsdelivr.net/gh/nankueichen/DUET_signal_simulation@911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Figure_1.png)
+[![Figure 1. Structural and dynamic DUET. Panel C shows FISP (SSFP-FID), PSIF (SSFP-Echo) and the two through-plane gradient lobes across consecutive repetitions.](https://cdn.jsdelivr.net/gh/nankueichen/DUET_signal_simulation@becd5107d7d8c5a8aeb42c2140a5816d87d00712/figures/Figure_1.png)](https://cdn.jsdelivr.net/gh/nankueichen/DUET_signal_simulation@becd5107d7d8c5a8aeb42c2140a5816d87d00712/figures/Figure_1.png)
 
-[Open Figure 1 at full resolution](https://cdn.jsdelivr.net/gh/nankueichen/DUET_signal_simulation@911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Figure_1.png) · [Direct GitHub link](https://raw.githubusercontent.com/nankueichen/DUET_signal_simulation/911eb03da61e3ec8378cfd1bddfeef647540ad6d/figures/Figure_1.png)
+[Open Figure 1 at full resolution](https://cdn.jsdelivr.net/gh/nankueichen/DUET_signal_simulation@becd5107d7d8c5a8aeb42c2140a5816d87d00712/figures/Figure_1.png) · [View this revision on GitHub](https://github.com/nankueichen/DUET_signal_simulation/blob/becd5107d7d8c5a8aeb42c2140a5816d87d00712/figures/Figure_1.png)
 
 ## Explore the code
 
