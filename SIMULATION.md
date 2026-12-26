@@ -107,11 +107,11 @@ For example, on FISP the modeled GM signal is 100 × 0.837 × 8.302 / 17.777 ≈
 
 [Dynamic parameters](duet_inputs.m#L27-L38) · [Nominal b check](verify_duet.m#L8-L10) · [Figure 1C–E](README.md#one-excitation-two-echoes)
 
-The dynamic acquisition uses a 40° pulse and two 32-line single-shot EPI trains. The FISP and PSIF echo centers are 30 and 170 ms after the current excitation. The shortest refocused pathway spans 200 + 170 = 370 ms. The extended interval and the through-plane gradient both influence the second echo.
+Figure 1C follows the echoes across two repetitions. The **BOLD-sensitive FISP** echo is sampled 30 ms after the current RF pulse. Its T₂* weighting makes it sensitive to changes in blood oxygenation. The **diffusion-sensitive PSIF** echo is sampled at 170 ms. Its shortest refocused pathway starts at the preceding excitation and spans 200 + 170 = 370 ms. The simulation predicts steady-state signal magnitudes and does not model changes in blood oxygenation or pulsatile motion.
 
-We replaced the trapezoid (9.9 ms plateau and two 0.1 ms ramps) with an equal-area, 10 ms rectangular lobe centered 100 ms after excitation. The model uses t = 0.095 s, τ = 0.010 s, m₂ = 1/3 and G = 0.00376968354 T/m. Figure 1D shows this amplitude rounded to **3.77 mT/m**. The corresponding nominal **b = 20 s/mm²** applies to the shortest refocused PSIF pathway.
+Figure 1D shows a single repetition with a 40° pulse and two 32-line single-shot EPI trains. We replaced the trapezoid (9.9 ms plateau and two 0.1 ms ramps) with an equal-area, 10 ms rectangular lobe centered 100 ms after excitation. The model uses t = 0.095 s, τ = 0.010 s, m₂ = 1/3 and G = 0.00376968354 T/m. Panels C and D show this amplitude rounded to **3.77 mT/m**. The corresponding nominal **b = 20 s/mm²** applies to the shortest refocused PSIF pathway.
 
-Successive lobes have the same physical polarity. For the shortest refocused pathway, the intervening excitation reverses their relative phase contribution. With γ = 2π × 42.576 × 10⁶ rad/s/T, convert q to rad/mm and use the separation Δ = TR.
+The two gradient lobes in Figure 1C have the same physical polarity and are separated by 200 ms. For the shortest refocused pathway, the intervening excitation reverses their relative phase contribution. With γ = 2π × 42.576 × 10⁶ rad/s/T, convert q to rad/mm and use the separation Δ = TR.
 
 ```math
 q=\gamma G\tau/1000,\qquad b=q^2(\Delta-\tau/3)\approx20\ \mathrm{s/mm^2}.

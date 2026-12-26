@@ -47,9 +47,11 @@ Each repetition acquires a **FISP (SSFP-FID)** echo before an unbalanced gradien
 | Shortest refocused pathway | 55.5 ms | 370 ms |
 | Modeled gradient | Triangular partition lobe | Through-plane lobe, nominal b = 20 s/mm² |
 
-**Figure 1D.** The [dynamic simulation](duet_inputs.m#L27-L38) uses a **3.77 mT/m** through-plane gradient centered 100 ms after each RF pulse. Two successive lobes give a nominal **b = 20 s/mm²** for the shortest refocused PSIF pathway. [Other pathways experience different diffusion weightings.](SIMULATION.md#dynamic-duet)
+**Figure 1C** shows why the two echoes have different sensitivities. The **BOLD-sensitive FISP** echo is acquired 30 ms after the current RF pulse. The **diffusion-sensitive PSIF** echo is acquired at 170 ms, but its shortest refocused pathway begins at the preceding RF pulse and spans 370 ms.
 
-[![Figure 1. Structural and dynamic DUET timing diagrams showing the FISP and PSIF readouts and the intervening gradient.](figures/Figure_1.png)](figures/Figure_1.png)
+**Figure 1D** shows one 200 ms repetition. The [dynamic simulation](duet_inputs.m#L27-L38) uses a **3.77 mT/m** through-plane gradient centered 100 ms after each RF pulse. The two same-polarity lobes in panel C give a nominal **b = 20 s/mm²** for the shortest refocused PSIF pathway. [Other pathways experience different diffusion weightings.](SIMULATION.md#dynamic-duet)
+
+[![Figure 1. Structural and dynamic DUET. Panel C shows the BOLD-sensitive FISP and diffusion-sensitive PSIF echoes and the two through-plane gradient lobes across consecutive repetitions.](figures/Figure_1.png)](figures/Figure_1.png)
 
 ## Explore the code
 
